@@ -1,5 +1,6 @@
 import logoImage from "../../assets/logoTrimmed.png";
-import { useT } from "../../i18n";
+import { useLang, useT } from "../../i18n";
+import { BLOG_PATH, ui as blogUi } from "../../blog/ui";
 import { LanguageLinks } from "./LanguageSwitcher";
 
 const InstagramIcon = () => (
@@ -15,11 +16,19 @@ const MailIcon = () => (
   </svg>
 );
 
+const BlogIcon = () => (
+  <svg viewBox="0 0 24 24" className="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 4h12l4 4v12H4z" />
+    <path d="M8 10h8M8 14h8M8 18h5" />
+  </svg>
+);
+
 const linkClass =
   "inline-flex min-h-[44px] items-center gap-2.5 text-sm text-ink-muted transition-colors duration-200 hover:text-ink-fg";
 
 export function Footer() {
   const t = useT().footer;
+  const lang = useLang();
   return (
     <footer className="w-full border-t border-white/10 bg-ink px-4 py-12 text-ink-fg">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 text-center sm:flex-row sm:items-start sm:justify-between sm:text-left">
@@ -31,6 +40,13 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col items-center gap-1 sm:items-end">
+          {/* The articles are in Macedonian only. */}
+          {lang === "mk" && (
+            <a href={BLOG_PATH} className={linkClass}>
+              <BlogIcon />
+              {blogUi.nav}
+            </a>
+          )}
           <a href="mailto:info@appointzy.app" className={linkClass}>
             <MailIcon />
             info@appointzy.app

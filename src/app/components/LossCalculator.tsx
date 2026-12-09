@@ -15,7 +15,7 @@ const unitKey = (n: number): "one" | "few" | "many" => (n === 1 ? "one" : n < 5 
  * when a month's loss covers its price; below that the visitor reads what
  * else comes with it, so the calculator never argues against signing up.
  */
-export function LossCalculator() {
+export function LossCalculatorCard() {
   const t = useT().calculator;
   const [missed, setMissed] = useState(t.missedStart);
   const [price, setPrice] = useState(t.priceStart);
@@ -67,6 +67,59 @@ export function LossCalculator() {
   );
 
   return (
+    <div className="rounded-3xl border border-border bg-white p-6 shadow-[0_30px_80px_-40px_rgba(28,25,23,0.35)]">
+      <div className="space-y-5">
+        {slider("calc-missed", t.missedLabel, missed, 1, 30, 1, String(missed), setMissed)}
+        {slider("calc-price", t.priceLabel, price, t.priceMin, t.priceMax, t.priceStep, money(price), setPrice)}
+      </div>
+
+      <div className="mt-7 grid gap-3 sm:grid-cols-2">
+        {sum(t.monthLabel, month, false)}
+        {sum(t.yearLabel, month * 12, true)}
+      </div>
+
+      <p
+        aria-live="polite"
+        className={`mt-3 flex items-start gap-2.5 rounded-xl px-4 py-3 text-sm leading-relaxed ${
+          paysOff ? "bg-secondary text-secondary-foreground" : "border border-border text-muted-foreground"
+        }`}
+      >
+        {paysOff && (
+          <svg className="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        )}
+        {paysOff ? (
+          <span>
+            {line.before}
+            <strong className="font-semibold">{line.bold.replace("{n}", String(needed))}</strong>
+            {line.after}
+          </span>
+        ) : (
+          t.otherwise
+        )}
+      </p>
+
+      <a
+        href="#cta"
+        className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ea580c] to-[#f97316] font-semibold text-white shadow-[0_10px_30px_-10px_rgba(234,88,12,0.8)] transition-transform duration-200 active:scale-[0.98]"
+      >
+        {t.cta}
+        <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </a>
+    </div>
+  );
+}
+
+/**
+ * The landing page's section: the heading on the left, the card on the right.
+ * Articles show the card alone.
+ */
+export function LossCalculator() {
+  const t = useT().calculator;
+  return (
     <section id="calculator" className="w-full bg-background px-4 py-20 md:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <Reveal variant="left">
@@ -82,49 +135,7 @@ export function LossCalculator() {
         </Reveal>
 
         <Reveal variant="right" delay={80}>
-          <div className="rounded-3xl border border-border bg-white p-6 shadow-[0_30px_80px_-40px_rgba(28,25,23,0.35)]">
-            <div className="space-y-5">
-              {slider("calc-missed", t.missedLabel, missed, 1, 30, 1, String(missed), setMissed)}
-              {slider("calc-price", t.priceLabel, price, t.priceMin, t.priceMax, t.priceStep, money(price), setPrice)}
-            </div>
-
-            <div className="mt-7 grid gap-3 sm:grid-cols-2">
-              {sum(t.monthLabel, month, false)}
-              {sum(t.yearLabel, month * 12, true)}
-            </div>
-
-            <p
-              aria-live="polite"
-              className={`mt-3 flex items-start gap-2.5 rounded-xl px-4 py-3 text-sm leading-relaxed ${
-                paysOff ? "bg-secondary text-secondary-foreground" : "border border-border text-muted-foreground"
-              }`}
-            >
-              {paysOff && (
-                <svg className="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M20 6 9 17l-5-5" />
-                </svg>
-              )}
-              {paysOff ? (
-                <span>
-                  {line.before}
-                  <strong className="font-semibold">{line.bold.replace("{n}", String(needed))}</strong>
-                  {line.after}
-                </span>
-              ) : (
-                t.otherwise
-              )}
-            </p>
-
-            <a
-              href="#cta"
-              className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ea580c] to-[#f97316] font-semibold text-white shadow-[0_10px_30px_-10px_rgba(234,88,12,0.8)] transition-transform duration-200 active:scale-[0.98]"
-            >
-              {t.cta}
-              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </a>
-          </div>
+          <LossCalculatorCard />
         </Reveal>
       </div>
     </section>

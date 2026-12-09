@@ -1,0 +1,181 @@
+/* ---------------------------------------------------------------
+   Article text. The body comes from Markdown as plain HTML, so it is
+   styled here by element rather than with utility classes.
+   --------------------------------------------------------------- */
+
+.article {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--foreground);
+}
+
+.article p {
+  margin: 1.1em 0;
+}
+
+.article h2 {
+  margin: 2.2em 0 0.5em;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.article h3 {
+  margin: 1.7em 0 0.3em;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.article h2 + h3 {
+  margin-top: 1em;
+}
+
+.article ul,
+.article ol {
+  margin: 1em 0;
+  padding-left: 1.4em;
+}
+
+.article ul {
+  list-style: disc;
+}
+
+.article ol {
+  list-style: decimal;
+}
+
+.article li {
+  margin: 0.45em 0;
+  padding-left: 0.25em;
+}
+
+.article li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.article strong {
+  font-weight: 650;
+}
+
+.article a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.article a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.article blockquote {
+  margin: 2em 0;
+  padding: 1.1em 1.4em;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--secondary);
+  font-size: 1.125rem;
+}
+
+.article blockquote p {
+  margin: 0.4em 0;
+}
+
+.article .table-wrap {
+  margin: 1.6em 0;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.article table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.article th,
+.article td {
+  padding: 0.65em 0.8em;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.article th {
+  background: var(--muted);
+  font-weight: 650;
+}
+
+.article tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.article tbody td:first-child {
+  font-weight: 600;
+}
+
+/* On a phone the table scrolls sideways; its row names stay in view. */
+.article th:first-child,
+.article td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 8.5rem;
+  background: #fff;
+  box-shadow: 1px 0 0 var(--border);
+}
+
+.article th:first-child {
+  background: var(--muted);
+}
+
+/* ---------------------------------------------------------------
+   Printing. A printed article leaves out the bar, the form, the
+   footer and the buttons. "Испечатете ја листата" prints only the
+   list: it adds a copy of it to <body> and marks <html>.
+   --------------------------------------------------------------- */
+
+.print-only,
+.print-copy {
+  display: none;
+}
+
+@media print {
+  nav.fixed,
+  footer,
+  #cta,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  html.print-checklist body > :not(.print-copy) {
+    display: none !important;
+  }
+
+  html.print-checklist .print-copy {
+    display: block;
+    margin: 0;
+    border: 0;
+    background: #fff;
+    font-size: 13pt;
+  }
+
+  .checklist {
+    break-inside: avoid;
+  }
+}
+
+/* A paragraph that is only an aside, such as who wrote the article and why. */
+.article p > em:only-child {
+  color: var(--muted-foreground);
+}
