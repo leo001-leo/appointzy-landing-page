@@ -2,13 +2,20 @@ import { useEffect, useState } from "react";
 import logoImage from "../../assets/logoTrimmed.png";
 import { LANGS, useLang, useT } from "../../i18n";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { BLOG_PATH, ui as blogUi } from "../../blog/ui";
 
-export function Navigation() {
+/**
+ * On the landing page the bar starts transparent over the dark hero. The blog
+ * has no dark hero, so there it is light from the start, and it has no
+ * language switch, since the articles are in Macedonian only.
+ */
+export function Navigation({ onBlog = false }: { onBlog?: boolean }) {
   const t = useT();
   const lang = useLang();
   // Starts transparent over the dark hero, turns into a light bar on scroll.
   // Initial state matches on server and client so hydration is clean.
   const [scrolled, setScrolled] = useState(false);
+  const light = scrolled || onBlog;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -20,7 +27,7 @@ export function Navigation() {
   return (
     <nav
       className={`fixed inset-x-0 top-0 z-50 w-full px-4 transition-all duration-300 ${
-        scrolled
+        light
           ? "border-b border-border bg-background/85 py-2.5 backdrop-blur-md"
           : "border-b border-transparent py-4"
       }`}
@@ -36,11 +43,25 @@ export function Navigation() {
           />
         </a>
         <div className="flex shrink-0 items-center gap-2">
-          <LanguageSwitcher overDark={!scrolled} />
+          {/* Phones have no room beside the switch and the button; the footer links it there. */}
+          {lang === "mk" && (
+            <a
+              href={BLOG_PATH}
+              aria-current={onBlog ? "page" : undefined}
+              className={`hidden h-9 items-center rounded-lg px-2.5 text-xs font-medium transition-colors duration-300 focus:outline-none focus-visible:ring-2 sm:flex ${
+                light
+                  ? `${onBlog ? "text-foreground" : "text-foreground/70"} hover:text-foreground focus-visible:ring-foreground/30`
+                  : "text-white/80 hover:text-white focus-visible:ring-white/40"
+              }`}
+            >
+              {blogUi.nav}
+            </a>
+          )}
+          {!onBlog && <LanguageSwitcher overDark={!light} />}
           <a
             href="#cta"
             className={`flex h-9 shrink-0 items-center rounded-lg px-3.5 text-xs font-medium transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.98] ${
-              scrolled
+              light
                 ? "bg-foreground text-background hover:bg-foreground/85 focus-visible:ring-foreground/40"
                 : "border border-white/20 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 focus-visible:ring-white/40"
             }`}
