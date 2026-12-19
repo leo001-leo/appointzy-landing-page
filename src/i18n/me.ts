@@ -5,6 +5,7 @@ import bojanPhoto from "../assets/testimonials/bojan-fizio-dinamik.jpg";
 import danchePhoto from "../assets/testimonials/danche-velvettouch.jpg";
 import draganPhoto from "../assets/testimonials/dragan-vesna-dent.jpg";
 import ivanumLogo from "../assets/testimonials/ivanum-logo.jpg";
+import megatronautoLogo from "../assets/testimonials/megatronauto-logo.jpg";
 import naturalijaLogo from "../assets/testimonials/naturalija-logo.jpg";
 import terzievskiLogo from "../assets/testimonials/terzievski-logo.png";
 
@@ -447,6 +448,13 @@ export const me: Dict = {
         name: "Viktor",
         role: "Stomatološka ordinacija Naturalija",
         photo: naturalijaLogo,
+      },
+      {
+        text: "Kad klijent ne dođe, dizalica stoji prazna, a majstor čeka. Otkako klijenti dobijaju SMS podsjetnik dan prije servisa, to se rijetko dešava.",
+        name: "Igor",
+        role: "Auto servis Megatronauto",
+        photo: megatronautoLogo,
+        focus: "50% 50%",
       },
       {
         text: "Klijenti dobijaju SMS podsjetnik prije svakog tretmana, pa rijetko ko zaboravi termin. Cijeli dan vidim na jedan pogled i zakazujem za nekoliko sekundi.",

@@ -5,6 +5,7 @@ import bojanPhoto from "../assets/testimonials/bojan-fizio-dinamik.jpg";
 import danchePhoto from "../assets/testimonials/danche-velvettouch.jpg";
 import draganPhoto from "../assets/testimonials/dragan-vesna-dent.jpg";
 import ivanumLogo from "../assets/testimonials/ivanum-logo.jpg";
+import megatronautoLogo from "../assets/testimonials/megatronauto-logo.jpg";
 import naturalijaLogo from "../assets/testimonials/naturalija-logo.jpg";
 import terzievskiLogo from "../assets/testimonials/terzievski-logo.png";
 
@@ -447,6 +448,13 @@ export const mk = {
         name: "Виктор",
         role: "Стоматолошка ординација Naturalija",
         photo: naturalijaLogo,
+      },
+      {
+        text: "Кога клиент не доаѓа, дигалката стои празна, а мајсторот чека. Откако клиентите добиваат СМС потсетник ден пред сервисот, тоа ретко се случува.",
+        name: "Игор",
+        role: "Автосервис Мегатронауто",
+        photo: megatronautoLogo,
+        focus: "50% 50%",
       },
       {
         text: "Клиентите добиваат СМС потсетник пред секој третман, па ретко некој го заборава терминот. Целиот ден го гледам на еден поглед и закажувам за неколку секунди.",

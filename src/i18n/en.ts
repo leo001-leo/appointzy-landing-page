@@ -5,6 +5,7 @@ import bojanPhoto from "../assets/testimonials/bojan-fizio-dinamik.jpg";
 import danchePhoto from "../assets/testimonials/danche-velvettouch.jpg";
 import draganPhoto from "../assets/testimonials/dragan-vesna-dent.jpg";
 import ivanumLogo from "../assets/testimonials/ivanum-logo.jpg";
+import megatronautoLogo from "../assets/testimonials/megatronauto-logo.jpg";
 import naturalijaLogo from "../assets/testimonials/naturalija-logo.jpg";
 import terzievskiLogo from "../assets/testimonials/terzievski-logo.png";
 
@@ -447,6 +448,13 @@ export const en: Dict = {
         name: "Viktor",
         role: "Naturalija dental practice",
         photo: naturalijaLogo,
+      },
+      {
+        text: "When a customer doesn't show up, the lift stands empty and the mechanic waits. Since our customers started getting an SMS reminder the day before their service, that rarely happens.",
+        name: "Igor",
+        role: "Megatronauto car service",
+        photo: megatronautoLogo,
+        focus: "50% 50%",
       },
       {
         text: "Clients get an SMS reminder before every treatment, so hardly anyone forgets their appointment. I see the whole day at a glance and book in seconds.",
