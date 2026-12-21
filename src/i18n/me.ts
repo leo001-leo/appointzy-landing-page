@@ -1,5 +1,6 @@
 import type { Dict } from "./mk";
 import aleksandraPhoto from "../assets/testimonials/aleksandra-ortoalex.jpg";
+import amdLogo from "../assets/testimonials/amd-dental-logo.png";
 import blazhenkaPhoto from "../assets/testimonials/blazhenka-badent.jpg";
 import bojanPhoto from "../assets/testimonials/bojan-fizio-dinamik.jpg";
 import danchePhoto from "../assets/testimonials/danche-velvettouch.jpg";
@@ -424,6 +425,12 @@ export const me: Dict = {
         name: "Mite",
         role: "Fizioterapeutska ordinacija IVΛNUM",
         logo: ivanumLogo,
+      },
+      {
+        text: "Kad pacijent sjedne u stolicu, karton mi je već otvoren. Za svaki zub vidim šta je rađeno, kada i ko je to radio, bez listanja papira.",
+        name: "Bojan",
+        role: "Stomatološka ordinacija AMD Dental",
+        logo: amdLogo,
       },
       {
         text: "Sa Appointzy-jem više nemamo problema sa duplim terminima i propuštenim zakazivanjima. Sve je jasno i pregledno, a osoblje je brzo savladalo sistem.",

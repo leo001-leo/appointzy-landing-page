@@ -1,5 +1,6 @@
 import type { Dict } from "./mk";
 import aleksandraPhoto from "../assets/testimonials/aleksandra-ortoalex.jpg";
+import amdLogo from "../assets/testimonials/amd-dental-logo.png";
 import blazhenkaPhoto from "../assets/testimonials/blazhenka-badent.jpg";
 import bojanPhoto from "../assets/testimonials/bojan-fizio-dinamik.jpg";
 import danchePhoto from "../assets/testimonials/danche-velvettouch.jpg";
@@ -424,6 +425,12 @@ export const en: Dict = {
         name: "Mite",
         role: "IVΛNUM physiotherapy practice",
         logo: ivanumLogo,
+      },
+      {
+        text: "When the patient sits down, their dental chart is already open in front of me. For every tooth I see what was done, when and by whom, with no paper to leaf through.",
+        name: "Bojan",
+        role: "AMD Dental practice",
+        logo: amdLogo,
       },
       {
         text: "With Appointzy we no longer have double bookings or missed appointments. Everything is clear and easy to follow, and our staff picked up the system quickly.",

@@ -1,5 +1,6 @@
 import type { DentalRecordText, TemplatePart } from "./types";
 import aleksandraPhoto from "../assets/testimonials/aleksandra-ortoalex.jpg";
+import amdLogo from "../assets/testimonials/amd-dental-logo.png";
 import blazhenkaPhoto from "../assets/testimonials/blazhenka-badent.jpg";
 import bojanPhoto from "../assets/testimonials/bojan-fizio-dinamik.jpg";
 import danchePhoto from "../assets/testimonials/danche-velvettouch.jpg";
@@ -424,6 +425,12 @@ export const mk = {
         name: "Мите",
         role: "Физиотерапевтска ординација IVΛNUM",
         logo: ivanumLogo,
+      },
+      {
+        text: "Кога пациентот ќе седне на столот, забниот картон веќе ми е отворен. За секој заб гледам што е правено, кога и од кого, без листање хартија.",
+        name: "Бојан",
+        role: "Стоматолошка ординација АМД Дентал",
+        logo: amdLogo,
       },
       {
         text: "Со Appointzy немаме повеќе проблеми со двојни термини и пропуштени закажувања. Сè е јасно, прегледно и персоналот брзо го совлада системот.",
