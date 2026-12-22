@@ -10,9 +10,12 @@ export function Hero() {
   // Драган from Vesna Dent, the first of the page's testimonials.
   const quote = all.proof.quotes[0];
   return (
-    <section id="hero" className="grain relative overflow-hidden bg-ink text-ink-fg">
-      {/* Ambient light: two slow-drifting colour fields + a fine grid */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+    <section id="hero" className="grain relative bg-ink text-ink-fg">
+      {/* Ambient light: two slow-drifting colour fields + a fine grid. The light
+          is clipped here and never on the section: a box that hides its overflow
+          still scrolls inside when a link jumps to the form in it, and then the
+          title stays above the top of the page with no way back. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="aurora-a absolute -right-40 -top-56 h-[40rem] w-[40rem] rounded-full bg-[radial-gradient(circle,rgba(234,88,12,0.45),transparent_65%)] blur-3xl" />
         <div className="aurora-b absolute -bottom-64 -left-48 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(251,146,60,0.28),transparent_65%)] blur-3xl" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.045)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_50%_0%,#000_35%,transparent_78%)]" />

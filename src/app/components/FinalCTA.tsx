@@ -8,9 +8,10 @@ export function FinalCTA() {
   return (
     <section
       id="cta"
-      className="grain relative overflow-hidden bg-ink px-4 py-20 text-ink-fg md:py-28"
+      className="grain relative bg-ink px-4 py-20 text-ink-fg md:py-28"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      {/* Clipped here, not on the section; see the hero. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="aurora-a absolute -top-48 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(234,88,12,0.38),transparent_65%)] blur-3xl" />
         <div className="aurora-b absolute -bottom-56 -right-32 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(251,146,60,0.22),transparent_65%)] blur-3xl" />
       </div>

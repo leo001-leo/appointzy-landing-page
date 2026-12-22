@@ -40,7 +40,7 @@ export function Navigation({ onBlog = false }: { onBlog?: boolean }) {
             alt="Appointzy"
             width={385}
             height={49}
-            className="h-[19px] w-auto transition-all duration-300 md:h-[26px]"
+            className="h-[19px] w-auto transition-all duration-300 max-[374px]:h-[17px] max-[359px]:h-[14px] md:h-[26px]"
           />
         </a>
         <div className="flex shrink-0 items-center gap-2">
@@ -60,7 +60,7 @@ export function Navigation({ onBlog = false }: { onBlog?: boolean }) {
           )}
           {!onBlog && <LanguageSwitcher overDark={!light} />}
           <FormLink
-            className={`flex h-9 shrink-0 items-center rounded-lg px-3.5 text-xs font-medium transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.98] ${
+            className={`flex h-9 shrink-0 items-center rounded-lg px-3.5 text-xs font-medium transition-all max-[359px]:px-2.5 duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.98] ${
               light
                 ? "bg-foreground text-background hover:bg-foreground/85 focus-visible:ring-foreground/40"
                 : "border border-white/20 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 focus-visible:ring-white/40"
