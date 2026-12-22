@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import logoImage from "../../assets/logoTrimmed.png";
 import { LANGS, useLang, useT } from "../../i18n";
+import { FormLink } from "./FormLink";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { BLOG_PATH, ui as blogUi } from "../../blog/ui";
 
@@ -58,8 +59,7 @@ export function Navigation({ onBlog = false }: { onBlog?: boolean }) {
             </a>
           )}
           {!onBlog && <LanguageSwitcher overDark={!light} />}
-          <a
-            href="#cta"
+          <FormLink
             className={`flex h-9 shrink-0 items-center rounded-lg px-3.5 text-xs font-medium transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.98] ${
               light
                 ? "bg-foreground text-background hover:bg-foreground/85 focus-visible:ring-foreground/40"
@@ -67,8 +67,8 @@ export function Navigation({ onBlog = false }: { onBlog?: boolean }) {
             }`}
           >
             <span className="sm:hidden">{t.nav.ctaShort}</span>
-            <span className="hidden sm:inline">{t.nav.cta}</span>
-          </a>
+            <span className="hidden sm:inline">{t.form.submit}</span>
+          </FormLink>
         </div>
       </div>
     </nav>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FormLink } from "./FormLink";
 import { Reveal } from "./Reveal";
 import { useT } from "../../i18n";
 
@@ -16,7 +17,8 @@ const unitKey = (n: number): "one" | "few" | "many" => (n === 1 ? "one" : n < 5 
  * else comes with it, so the calculator never argues against signing up.
  */
 export function LossCalculatorCard() {
-  const t = useT().calculator;
+  const dict = useT();
+  const t = dict.calculator;
   const [missed, setMissed] = useState(t.missedStart);
   const [price, setPrice] = useState(t.priceStart);
 
@@ -100,15 +102,14 @@ export function LossCalculatorCard() {
         )}
       </p>
 
-      <a
-        href="#cta"
+      <FormLink
         className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ea580c] to-[#f97316] font-semibold text-white shadow-[0_10px_30px_-10px_rgba(234,88,12,0.8)] transition-transform duration-200 active:scale-[0.98]"
       >
-        {t.cta}
+        {dict.form.submit}
         <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M5 12h14M13 6l6 6-6 6" />
         </svg>
-      </a>
+      </FormLink>
     </div>
   );
 }

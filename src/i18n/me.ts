@@ -31,20 +31,19 @@ export const me: Dict = {
   },
 
   nav: {
-    cta: "Počnite besplatno",
-    ctaShort: "Počnite",
+    ctaShort: "Pokažite mi",
   },
 
   hero: {
-    badgeAudience: "Za privatne ordinacije i kabinete",
+    badgeAudience: "Program za ordinacije i salone",
     badgeTrial: "30 dana besplatno",
-    titleBefore: "Propušten termin, ",
-    titleHighlight: "izgubljen novac",
+    titleBefore: "Vaši pacijenti zaboravljaju termine. ",
+    titleHighlight: "Appointzy ih podsjeća",
     titleAfter: ".",
     subtitle:
       "Appointzy je softver za zakazivanje termina sa automatskim SMS podsjetnicima. Kod naših korisnika, propušteni termini su pali sa 9 na 1 mjesečno.",
     demoSteps: [
-      "Zakazujete termin za nekoliko sekundi",
+      "Upisujete pacijenta za nekoliko sekundi",
       "Termin je odmah u kalendaru",
       "Pacijent dobija SMS dan prije termina",
     ],
@@ -55,6 +54,7 @@ export const me: Dict = {
     clientsBefore: "Već ga koristi ",
     clientsCount: "30+ ordinacija",
     clientsAfter: ": stomatoloških, fizioterapeutskih i drugih.",
+    clientsLabel: "Ordinacije i studiji koji koriste Appointzy",
     clients: [
       "Badent",
       "Dental Prestige",
@@ -70,21 +70,26 @@ export const me: Dict = {
   },
 
   form: {
-    title: "Besplatna prezentacija od 15 minuta",
+    title: "Pogledajte program za 15 minuta",
+    audience: "Za vlasnike ordinacija i salona. Ovdje se ne zakazuje pregled.",
     contactName: "Vaše ime",
     phone: "Telefon",
     practiceType: "Djelatnost",
     choose: "Izaberite",
     // Values are the API's: 1 dentist, 2 physiotherapist, 3 beauty salon, 4 cardiologist, 99 other.
     practiceTypes: [
-      { value: 1, label: "Stomatolog" },
-      { value: 2, label: "Fizioterapeut" },
+      { value: 1, label: "Stomatološka ordinacija" },
+      { value: 2, label: "Fizioterapeutska ordinacija" },
       { value: 3, label: "Salon ljepote" },
-      { value: 4, label: "Kardiolog" },
-      { value: 99, label: "Drugo" },
+      { value: 4, label: "Kardiološka ordinacija" },
+      { value: 99, label: "Druga djelatnost" },
     ],
+    // The last choice, for a visitor who is looking for a doctor. Nothing is sent.
+    patient: "Ja sam pacijent",
+    patientNote:
+      "Appointzy je program za ordinacije. Za termin se javite direktno svojoj ordinaciji.",
     practiceTypeOther: "Koja djelatnost?",
-    submit: "Želim prezentaciju",
+    submit: "Pokažite mi program",
     sending: "Šalje se...",
     errors: {
       required: "Popunite sva polja.",
@@ -93,11 +98,11 @@ export const me: Dict = {
       tooMany: "Previše pokušaja sa ove mreže. Pokušajte ponovo kasnije.",
       failed: "Nešto nije u redu i prijava nije sačuvana. Pokušajte ponovo.",
     },
-    contact: "Pozovemo vas i za 15 minuta pokažemo kako bi izgledalo kod vas. Bez obaveza.",
+    contact: "Pozovemo vas istog radnog dana i za 15 minuta pokažemo kako bi izgledalo kod vas. Bez obaveza.",
     price: "30 dana besplatno, zatim od 40 € mjesečno.",
     noCard: "Bez kartice. Bez instalacije.",
     successTitle: "Hvala vam!",
-    successBefore: "Pozvaćemo vas uskoro na ",
+    successBefore: "Pozvaćemo vas istog radnog dana na ",
     successAfter: ".",
     // The optional second step, once the request is in.
     detailsTitle: "Da se pripremimo za razgovor",
@@ -167,7 +172,7 @@ export const me: Dict = {
       title: "Automatski SMS podsjetnici",
       text: "Poruka se šalje sama, dan prije termina. Pacijent ne zaboravlja, a vi ne zovete.",
       reminder: "Podsjećamo: sjutra u 10:00 imate termin kod dr Stojanovske.",
-      reply: "Doći ću, hvala!",
+      sent: "Poslato automatski",
     },
     stat: {
       title: "Manje praznih stolica",
@@ -203,7 +208,7 @@ export const me: Dict = {
     },
     recurring: {
       title: "Ponavljajuće posjete",
-      text: "Serija od deset fizioterapija? Unesete je jednom, a sistem zakaže sve termine i podsjeti za svaki posebno.",
+      text: "Serija od deset fizioterapija? Unesete je jednom, a sistem zakaže sve termine. Pacijent dobija SMS sa svim datumima i podsjetnik prije prvog.",
       dates: ["Pon 12.10.", "Sri 14.10.", "Pet 16.10.", "Pon 19.10.", "Sri 21.10."],
     },
     records: {
@@ -275,7 +280,6 @@ export const me: Dict = {
     },
     otherwise:
       "Automatski SMS podsjetnici smanjuju propuštene termine. Dobijate i kalendar, kartone pacijenata i AI asistenta.",
-    cta: "Probajte 30 dana besplatno",
   },
 
   dental: {
@@ -421,7 +425,7 @@ export const me: Dict = {
         photo: bojanPhoto,
       },
       {
-        text: "Naši pacijenti dolaze na serije od više terapija. Seriju unesem jednom i za svaku terapiju stiže poseban podsjetnik. Ranije sam svaki termin potvrđivao pozivom.",
+        text: "Naši pacijenti dolaze na serije od više terapija. Seriju unesem jednom, a pacijent dobije poruku sa svim datumima. Ranije sam svaki termin potvrđivao pozivom.",
         name: "Mite",
         role: "Fizioterapeutska ordinacija IVΛNUM",
         logo: ivanumLogo,
@@ -519,17 +523,13 @@ export const me: Dict = {
     eyebrow: "Počnite",
     titleBefore: "Počnite još ",
     titleHighlight: "danas",
-    text: "Ostavite telefon i pozvaćemo vas da vam za 15 minuta pokažemo kako radi. Bez obaveza, bez kartice.",
+    text: "Ostavite telefon, pozovemo vas istog radnog dana i za 15 minuta pokažemo kako radi. Bez obaveza, bez kartice.",
     checklist: [
       "30 dana besplatno, zatim od 40 € mjesečno",
       "SMS poruke su uključene u cijenu",
       "Postojeće termine unosimo zajedno",
       "Podrška tima iz regiona",
     ],
-  },
-
-  sticky: {
-    cta: "Isprobajte besplatno",
   },
 
   footer: {

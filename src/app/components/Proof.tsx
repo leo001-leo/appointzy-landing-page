@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
+import { FormLink } from "./FormLink";
 import { Reveal } from "./Reveal";
 import { useT } from "../../i18n";
 
@@ -64,7 +65,7 @@ export function Proof() {
   const dict = useT();
   const t = dict.proof;
   const quotes = t.quotes;
-  const cta = dict.form.title;
+  const cta = dict.form.submit;
 
   const areaRef = useRef<HTMLDivElement | null>(null);
   const rowRef = useRef<HTMLDivElement | null>(null);
@@ -256,7 +257,7 @@ export function Proof() {
     }, 450);
   }
 
-  // A drag that ends on the last card's "Започни бесплатно" link must not
+  // A drag that ends on the last card's link to the form must not
   // follow it.
   function onClickCapture(e: MouseEvent<HTMLDivElement>) {
     if (!dragged.current) return;
@@ -271,8 +272,7 @@ export function Proof() {
     </span>
   );
   const ctaLink = (
-    <a
-      href="#cta"
+    <FormLink
       draggable={false}
       className="group relative inline-flex shrink-0 items-center gap-2 font-semibold text-flame transition-colors duration-200 hover:text-[#fdba74] focus:outline-none focus-visible:underline"
     >
@@ -280,7 +280,7 @@ export function Proof() {
       <svg className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M5 12h14M13 6l6 6-6 6" />
       </svg>
-    </a>
+    </FormLink>
   );
   const glow = (
     <div

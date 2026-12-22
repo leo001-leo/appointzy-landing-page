@@ -1,5 +1,5 @@
 import { useId, useRef, useState, type ChangeEvent, type ReactNode } from "react";
-import { dictionaries, LANGS, useLang, useT, type Lang } from "../../i18n";
+import { LANGS, useLang, useT, type Lang } from "../../i18n";
 import { leadOrigin } from "../attribution";
 
 // Only the live site talks to the live API, Leo's sheet and the Meta Pixel
@@ -20,6 +20,18 @@ const ENDPOINT = `${API_ROOT}/api/public/access-requests`;
 const SHEETMONKEY = LIVE ? "https://api.sheetmonkey.io/form/eGhahDSCJG5fH7oEaBxnS1" : null;
 
 const OTHER = 99;
+// The dropdown's value for a visitor who is looking for a doctor. It never
+// leaves the page: the API only knows the numbers.
+const PATIENT = "patient";
+// How a type reads in Leo's sheet, the same words as the API's
+// AccessRequestRules.TypeText. The form's own labels name the business.
+const SHEET_TYPE: Record<number, string> = {
+  1: "Стоматолог",
+  2: "Физиотерапевт",
+  3: "Салон за убавина",
+  4: "Кардиолог",
+  [OTHER]: "Друго",
+};
 const MAX_TEXT = 100;
 const MAX_EMAIL = 200;
 const MAX_PHONE = 50;
@@ -61,6 +73,15 @@ function trackFormStart() {
   window.fbq?.("trackCustom", "FormStart");
 }
 
+// Someone who says they are a patient: not a lead, but worth knowing about, so
+// ads can leave these people out. The name says nothing about anyone's health.
+let notOwnerSent = false;
+function trackNotOwner() {
+  if (notOwnerSent) return;
+  notOwnerSent = true;
+  window.fbq?.("trackCustom", "NotOwner");
+}
+
 /**
  * The sheet row, in the same columns and format as the API's
  * AccessRequestForwarder, so rows from either side read the same. Only the
@@ -68,7 +89,7 @@ function trackFormStart() {
  */
 function sheetRow(v: Values, lang: Lang, details: boolean) {
   const type = Number(v.practiceType);
-  const label = dictionaries.mk.form.practiceTypes.find((p) => p.value === type)?.label ?? "";
+  const label = SHEET_TYPE[type] ?? "";
   const origin = leadOrigin();
   const source = origin ? `Landing (${origin})` : "Landing";
   return {
@@ -114,11 +135,13 @@ const check = (
 );
 
 /**
- * "Бесплатна презентација од 15 минути": the single conversion action on the
- * page, in two steps. The first asks only what a call back needs (name,
- * phone, type) and is the lead. The second, once that is saved, offers the
- * practice's name, city and email so Leo can prepare; it is optional and
- * never blocks anything. Success means the API saved it, or, when the API
+ * "Видете ја програмата за 15 минути": the single conversion action on the
+ * page, in two steps. The first is the lead: the type of business, its name,
+ * a contact and a phone. Ads also bring patients who take the page for a place
+ * to book a doctor, so the type comes first and ends the form for a patient,
+ * and the practice's name, which only an owner has, is required. The second
+ * step, once that is saved, offers the city and email so Leo can prepare; it
+ * is optional and never blocks anything. Success means the API saved it, or, when the API
  * cannot be reached, the sheet did. Typed values are never cleared on
  * failure; one uid per form and a sent flag for the sheet mean a retry never
  * makes a second request or a second row.
@@ -152,6 +175,13 @@ export function LeadForm({ showPrice = true }: { showPrice?: boolean }) {
     setValues((v) => ({ ...v, [field]: e.target.value }));
 
   const isOther = Number(values.practiceType) === OTHER;
+  const isPatient = values.practiceType === PATIENT;
+
+  function chooseType(e: ChangeEvent<HTMLSelectElement>) {
+    set("practiceType")(e);
+    setError(null);
+    if (e.target.value === PATIENT) trackNotOwner();
+  }
 
   const trimmed = (): Values =>
     Object.fromEntries(
@@ -160,13 +190,14 @@ export function LeadForm({ showPrice = true }: { showPrice?: boolean }) {
 
   function checkFirst(v: Values): { message: string; field?: Field } | null {
     // In on-screen order, so the focus lands on the first empty field.
+    if (!v.practiceType) return { message: t.errors.required, field: "practiceType" };
+    if (isOther && !v.practiceTypeOther) return { message: t.errors.required, field: "practiceTypeOther" };
+    if (!v.practiceName) return { message: t.errors.required, field: "practiceName" };
     if (!v.contactName) return { message: t.errors.required, field: "contactName" };
     if (!v.phone) return { message: t.errors.required, field: "phone" };
     if (!PHONE.test(v.phone) || v.phone.replace(/\D/g, "").length < 6) {
       return { message: t.errors.phone, field: "phone" };
     }
-    if (!v.practiceType) return { message: t.errors.required, field: "practiceType" };
-    if (isOther && !v.practiceTypeOther) return { message: t.errors.required, field: "practiceTypeOther" };
     return null;
   }
 
@@ -206,7 +237,7 @@ export function LeadForm({ showPrice = true }: { showPrice?: boolean }) {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (status === "loading") return;
+    if (status === "loading" || isPatient) return;
 
     const v = trimmed();
     const problem = checkFirst(v);
@@ -229,6 +260,7 @@ export function LeadForm({ showPrice = true }: { showPrice?: boolean }) {
           uid: requestUid.current,
           practiceType: Number(v.practiceType),
           practiceTypeOther: isOther ? v.practiceTypeOther : null,
+          practiceName: v.practiceName,
           country: DEFAULT_COUNTRY[lang],
           contactName: v.contactName,
           phone: v.phone,
@@ -283,7 +315,7 @@ export function LeadForm({ showPrice = true }: { showPrice?: boolean }) {
     if (status === "detailsLoading") return;
 
     const v = trimmed();
-    if (!v.practiceName && !v.city && !v.email) {
+    if (!v.city && !v.email) {
       setStatus("done");
       return;
     }
@@ -302,7 +334,7 @@ export function LeadForm({ showPrice = true }: { showPrice?: boolean }) {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           credentials: "omit",
-          body: JSON.stringify({ practiceName: v.practiceName, city: v.city, email: v.email }),
+          body: JSON.stringify({ city: v.city, email: v.email }),
         });
         if (res.status === 400) {
           const body = (await res.json().catch(() => null)) as { message?: string } | null;
@@ -396,7 +428,6 @@ export function LeadForm({ showPrice = true }: { showPrice?: boolean }) {
         </p>
 
         <div className="grid grid-cols-1 items-end gap-x-3 gap-y-3.5 @md:grid-cols-2">
-          {field("practiceName", t.practiceName, text("practiceName", MAX_TEXT, { autoComplete: "organization" }), true)}
           {field("city", t.city, text("city", MAX_TEXT, { autoComplete: "address-level2" }))}
           {field(
             "email",
@@ -438,17 +469,17 @@ export function LeadForm({ showPrice = true }: { showPrice?: boolean }) {
       onFocus={trackFormStart}
       noValidate
       aria-labelledby={`${id}-title`}
+      aria-describedby={`${id}-audience`}
       className="@container relative"
     >
-      <p id={`${id}-title`} className="mb-4 text-lg font-semibold text-ink-fg">
+      <p id={`${id}-title`} className="text-lg font-semibold text-ink-fg">
         {t.title}
+      </p>
+      <p id={`${id}-audience`} className="mb-4 mt-1 text-sm leading-snug text-ink-muted">
+        {t.audience}
       </p>
 
       <div className="grid grid-cols-1 items-end gap-x-3 gap-y-3.5 @md:grid-cols-2">
-        {field("contactName", t.contactName, text("contactName", MAX_TEXT, { autoComplete: "name" }))}
-
-        {field("phone", t.phone, text("phone", MAX_PHONE, { type: "tel", inputMode: "tel", autoComplete: "tel" }))}
-
         {field(
           "practiceType",
           t.practiceType,
@@ -457,7 +488,7 @@ export function LeadForm({ showPrice = true }: { showPrice?: boolean }) {
               id={fid("practiceType")}
               name="practiceType"
               value={values.practiceType}
-              onChange={set("practiceType")}
+              onChange={chooseType}
               aria-invalid={invalid("practiceType")}
               aria-describedby={invalid("practiceType") ? `${id}-error` : undefined}
               className={`${selectClass} ${values.practiceType ? "text-ink-fg" : "text-white/40"}`}
@@ -470,13 +501,35 @@ export function LeadForm({ showPrice = true }: { showPrice?: boolean }) {
                   {type.label}
                 </option>
               ))}
+              <option value={PATIENT} className={optionClass}>
+                {t.patient}
+              </option>
             </select>
             {chevron}
           </div>,
-          !isOther
+          isPatient
         )}
 
         {isOther && field("practiceTypeOther", t.practiceTypeOther, text("practiceTypeOther", MAX_TEXT))}
+
+        {!isPatient && (
+          <>
+            {field("practiceName", t.practiceName, text("practiceName", MAX_TEXT, { autoComplete: "organization" }), isOther)}
+
+            {field("contactName", t.contactName, text("contactName", MAX_TEXT, { autoComplete: "name" }))}
+
+            {field("phone", t.phone, text("phone", MAX_PHONE, { type: "tel", inputMode: "tel", autoComplete: "tel" }))}
+          </>
+        )}
+      </div>
+
+      {/* Always there, so a screen reader hears the note when it appears. */}
+      <div role="status">
+        {isPatient && (
+          <p className="mt-4 rounded-2xl border border-white/12 bg-white/[0.06] p-4 leading-relaxed text-ink-fg">
+            {t.patientNote}
+          </p>
+        )}
       </div>
 
       {/* Not for people: off screen, hidden from screen readers and the tab
@@ -496,28 +549,32 @@ export function LeadForm({ showPrice = true }: { showPrice?: boolean }) {
 
       {errorLine}
 
-      <button type="submit" disabled={status === "loading"} className={buttonClass}>
-        <span className="relative z-10 inline-flex items-center justify-center gap-2">
-          {status === "loading" ? t.sending : t.submit}
-          {status !== "loading" && arrow}
-        </span>
-      </button>
+      {!isPatient && (
+        <>
+          <button type="submit" disabled={status === "loading"} className={buttonClass}>
+            <span className="relative z-10 inline-flex items-center justify-center gap-2">
+              {status === "loading" ? t.sending : t.submit}
+              {status !== "loading" && arrow}
+            </span>
+          </button>
 
-      <div className="mt-3.5 flex items-center gap-3">
-        <span
-          aria-hidden="true"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/[0.07] text-flame"
-        >
-          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-          </svg>
-        </span>
-        <p className="text-sm leading-snug text-ink-muted">
-          {t.contact}
-          {showPrice && <span className="block">{t.price}</span>}
-          <span className="block text-white/40">{t.noCard}</span>
-        </p>
-      </div>
+          <div className="mt-3.5 flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/[0.07] text-flame"
+            >
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </span>
+            <p className="text-sm leading-snug text-ink-muted">
+              {t.contact}
+              {showPrice && <span className="block">{t.price}</span>}
+              <span className="block text-white/40">{t.noCard}</span>
+            </p>
+          </div>
+        </>
+      )}
     </form>
   );
 }

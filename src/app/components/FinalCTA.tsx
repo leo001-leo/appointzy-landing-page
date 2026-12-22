@@ -1,3 +1,4 @@
+import { CTA_FORM, formAnchor } from "./FormLink";
 import { LeadForm } from "./LeadForm";
 import { Reveal } from "./Reveal";
 import { useT } from "../../i18n";
@@ -45,7 +46,7 @@ export function FinalCTA() {
           </Reveal>
 
           <Reveal variant="right" delay={100}>
-            <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md md:p-8">
+            <div id={CTA_FORM} className={`${formAnchor} rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md md:p-8`}>
               {/* Price is already in the checklist beside this form */}
               <LeadForm showPrice={false} />
             </div>

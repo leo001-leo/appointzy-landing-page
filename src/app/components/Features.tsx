@@ -72,12 +72,16 @@ export function Features() {
               <p className="mt-2 leading-relaxed text-muted-foreground">
                 {t.sms.text}
               </p>
-              <div className="mt-6 space-y-2.5 rounded-xl bg-muted p-4">
+              <div className="mt-6 flex flex-1 flex-col justify-center gap-2.5 rounded-xl bg-muted p-4 md:px-8">
                 <div className="chat-bubble chat-bubble-1 max-w-[85%] rounded-2xl rounded-tl-sm bg-white px-4 py-2.5 text-sm shadow-sm">
                   {t.sms.reminder}
                 </div>
-                <div className="chat-bubble chat-bubble-2 ml-auto max-w-[62%] rounded-2xl rounded-tr-sm bg-secondary px-4 py-2.5 text-sm text-secondary-foreground shadow-sm">
-                  {t.sms.reply}
+                {/* No answer from the patient here: the app sends, it does not receive. */}
+                <div className="chat-bubble chat-bubble-2 flex items-center gap-1.5 pl-1 text-xs font-medium text-[#15803d]">
+                  <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  {t.sms.sent}
                 </div>
               </div>
             </div>

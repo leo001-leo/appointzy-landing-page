@@ -31,20 +31,19 @@ export const en: Dict = {
   },
 
   nav: {
-    cta: "Start free",
-    ctaShort: "Start free",
+    ctaShort: "Show me",
   },
 
   hero: {
-    badgeAudience: "For private practices and studios",
+    badgeAudience: "Software for practices and salons",
     badgeTrial: "30 days free",
-    titleBefore: "Missed appointment, ",
-    titleHighlight: "lost money",
+    titleBefore: "Your patients forget appointments. ",
+    titleHighlight: "Appointzy reminds them",
     titleAfter: ".",
     subtitle:
       "Appointzy is appointment scheduling software with automatic SMS reminders. For our customers, missed appointments dropped from 9 to 1 a month.",
     demoSteps: [
-      "You book an appointment in seconds",
+      "You add the patient in seconds",
       "It is in the calendar right away",
       "The patient gets an SMS the day before",
     ],
@@ -55,6 +54,7 @@ export const en: Dict = {
     clientsBefore: "Already used by ",
     clientsCount: "30+ practices",
     clientsAfter: ": dental, physiotherapy and more.",
+    clientsLabel: "Practices and studios that use Appointzy",
     clients: [
       "Badent",
       "Dental Prestige",
@@ -70,21 +70,26 @@ export const en: Dict = {
   },
 
   form: {
-    title: "Free 15 minute demo",
+    title: "See the software in 15 minutes",
+    audience: "For owners of practices and salons. You can't book a doctor's visit here.",
     contactName: "Your name",
     phone: "Phone",
     practiceType: "Field",
     choose: "Choose",
     // Values are the API's: 1 dentist, 2 physiotherapist, 3 beauty salon, 4 cardiologist, 99 other.
     practiceTypes: [
-      { value: 1, label: "Dentist" },
-      { value: 2, label: "Physiotherapist" },
+      { value: 1, label: "Dental practice" },
+      { value: 2, label: "Physiotherapy practice" },
       { value: 3, label: "Beauty salon" },
-      { value: 4, label: "Cardiologist" },
-      { value: 99, label: "Other" },
+      { value: 4, label: "Cardiology practice" },
+      { value: 99, label: "Other business" },
     ],
+    // The last choice, for a visitor who is looking for a doctor. Nothing is sent.
+    patient: "I'm a patient",
+    patientNote:
+      "Appointzy is software for practices. To book an appointment, contact your practice directly.",
     practiceTypeOther: "Which field?",
-    submit: "I want a demo",
+    submit: "Show me the software",
     sending: "Sending...",
     errors: {
       required: "Fill in every field.",
@@ -93,11 +98,11 @@ export const en: Dict = {
       tooMany: "Too many tries from this network. Try again later.",
       failed: "Something went wrong and your request wasn't saved. Please try again.",
     },
-    contact: "We call you and in 15 minutes show you how it would look for your practice. No commitment.",
+    contact: "We call you the same working day and in 15 minutes show you how it would look for your practice. No commitment.",
     price: "30 days free, then from 1500 MKD a month.",
     noCard: "No card. No installation.",
     successTitle: "Thank you!",
-    successBefore: "We will call you soon at ",
+    successBefore: "We will call you the same working day at ",
     successAfter: ".",
     // The optional second step, once the request is in.
     detailsTitle: "To help us prepare for the call",
@@ -167,7 +172,7 @@ export const en: Dict = {
       title: "Automatic SMS reminders",
       text: "The message goes out on its own, the day before the appointment. The patient doesn't forget, and you don't have to call.",
       reminder: "Reminder: you have an appointment with Dr. Stojanovska tomorrow at 10:00.",
-      reply: "I'll be there, thank you!",
+      sent: "Sent automatically",
     },
     stat: {
       title: "Fewer empty chairs",
@@ -203,7 +208,7 @@ export const en: Dict = {
     },
     recurring: {
       title: "Recurring visits",
-      text: "A course of ten physiotherapy sessions? Enter it once and the system books them all and sends a reminder for each one.",
+      text: "A course of ten physiotherapy sessions? Enter it once and the system books them all. The patient gets an SMS with every date and a reminder before the first one.",
       dates: ["Mon 12 Oct", "Wed 14 Oct", "Fri 16 Oct", "Mon 19 Oct", "Wed 21 Oct"],
     },
     records: {
@@ -275,7 +280,6 @@ export const en: Dict = {
     },
     otherwise:
       "Automatic SMS reminders cut missed appointments. You also get a calendar, patient records and an AI assistant.",
-    cta: "Try it free for 30 days",
   },
 
   dental: {
@@ -421,7 +425,7 @@ export const en: Dict = {
         photo: bojanPhoto,
       },
       {
-        text: "Our patients come for a series of sessions. I enter the series once and a separate reminder goes out for each session. I used to confirm every appointment with a phone call.",
+        text: "Our patients come for a series of sessions. I enter the series once and the patient gets a message with all the dates. I used to confirm every appointment with a phone call.",
         name: "Mite",
         role: "IVΛNUM physiotherapy practice",
         logo: ivanumLogo,
@@ -519,17 +523,13 @@ export const en: Dict = {
     eyebrow: "Get started",
     titleBefore: "Start ",
     titleHighlight: "today",
-    text: "Leave your phone and we'll call you to show you how it works in 15 minutes. No commitment, no card.",
+    text: "Leave your phone, we call you the same working day and show you how it works in 15 minutes. No commitment, no card.",
     checklist: [
       "30 days free, then from 1500 MKD a month",
       "SMS messages are included in the price",
       "We enter your existing appointments together",
       "Support from a local team",
     ],
-  },
-
-  sticky: {
-    cta: "Try it free",
   },
 
   footer: {

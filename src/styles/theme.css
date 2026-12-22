@@ -350,7 +350,8 @@
 
 /* Hero layout. Phones read it top to bottom: the claim, the app, Драган's
    word, then the form, so a visitor sees what it is before being asked
-   anything. From lg the app sits in its own column beside the rest. */
+   anything. From lg the app sits in its own column, and the form comes right
+   after the claim, so its button is on the first screen. */
 .hero-grid {
   display: grid;
   row-gap: 2.25rem;
@@ -368,7 +369,7 @@
     grid-template-rows: auto auto 1fr;
     column-gap: 4rem;
     row-gap: 2rem;
-    grid-template-areas: "copy demo" "proof demo" "form demo";
+    grid-template-areas: "copy demo" "form demo" "proof demo";
   }
 
   .hero-demo { align-self: center; }
