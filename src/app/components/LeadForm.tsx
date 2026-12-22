@@ -20,6 +20,11 @@ const ENDPOINT = `${API_ROOT}/api/public/access-requests`;
 const SHEETMONKEY = LIVE ? "https://api.sheetmonkey.io/form/eGhahDSCJG5fH7oEaBxnS1" : null;
 
 const OTHER = 99;
+// A car service. The API has no such type for a request, so it goes out as
+// OTHER with this word, in Macedonian whatever the page's language, as the
+// rest of Leo's sheet.
+const CAR_SERVICE = 5;
+const CAR_SERVICE_TEXT = "Автосервис";
 // The dropdown's value for a visitor who is looking for a doctor. It never
 // leaves the page: the API only knows the numbers.
 const PATIENT = "patient";
@@ -175,6 +180,7 @@ export function LeadForm({ showPrice = true }: { showPrice?: boolean }) {
     setValues((v) => ({ ...v, [field]: e.target.value }));
 
   const isOther = Number(values.practiceType) === OTHER;
+  const isCarService = Number(values.practiceType) === CAR_SERVICE;
   const isPatient = values.practiceType === PATIENT;
 
   function chooseType(e: ChangeEvent<HTMLSelectElement>) {
@@ -183,10 +189,13 @@ export function LeadForm({ showPrice = true }: { showPrice?: boolean }) {
     if (e.target.value === PATIENT) trackNotOwner();
   }
 
-  const trimmed = (): Values =>
-    Object.fromEntries(
+  // What is sent: trimmed, a car service as the "other" type the API knows.
+  const trimmed = (): Values => {
+    const v = Object.fromEntries(
       Object.entries(values).map(([k, val]) => [k, k === "website" ? val : val.trim()])
     ) as Values;
+    return isCarService ? { ...v, practiceType: String(OTHER), practiceTypeOther: CAR_SERVICE_TEXT } : v;
+  };
 
   function checkFirst(v: Values): { message: string; field?: Field } | null {
     // In on-screen order, so the focus lands on the first empty field.
@@ -259,7 +268,7 @@ export function LeadForm({ showPrice = true }: { showPrice?: boolean }) {
         body: JSON.stringify({
           uid: requestUid.current,
           practiceType: Number(v.practiceType),
-          practiceTypeOther: isOther ? v.practiceTypeOther : null,
+          practiceTypeOther: Number(v.practiceType) === OTHER ? v.practiceTypeOther : null,
           practiceName: v.practiceName,
           country: DEFAULT_COUNTRY[lang],
           contactName: v.contactName,
@@ -514,7 +523,7 @@ export function LeadForm({ showPrice = true }: { showPrice?: boolean }) {
 
         {!isPatient && (
           <>
-            {field("practiceName", t.practiceName, text("practiceName", MAX_TEXT, { autoComplete: "organization" }), isOther)}
+            {field("practiceName", isCarService ? t.practiceNameCarService : t.practiceName, text("practiceName", MAX_TEXT, { autoComplete: "organization" }), isOther)}
 
             {field("contactName", t.contactName, text("contactName", MAX_TEXT, { autoComplete: "name" }))}
 

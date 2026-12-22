@@ -71,17 +71,19 @@ export const en: Dict = {
 
   form: {
     title: "See the software in 15 minutes",
-    audience: "For owners of practices and salons. You can't book a doctor's visit here.",
+    audience: "For owners of practices, salons and car services. You can't book a doctor's visit here.",
     contactName: "Your name",
     phone: "Phone",
     practiceType: "Field",
     choose: "Choose",
     // Values are the API's: 1 dentist, 2 physiotherapist, 3 beauty salon, 4 cardiologist, 99 other.
+    // 5, a car service, is only this page's: LeadForm sends it as 99 with its label.
     practiceTypes: [
       { value: 1, label: "Dental practice" },
       { value: 2, label: "Physiotherapy practice" },
       { value: 3, label: "Beauty salon" },
       { value: 4, label: "Cardiology practice" },
+      { value: 5, label: "Car service" },
       { value: 99, label: "Other business" },
     ],
     // The last choice, for a visitor who is looking for a doctor. Nothing is sent.
@@ -108,6 +110,7 @@ export const en: Dict = {
     detailsTitle: "To help us prepare for the call",
     optional: "(optional)",
     practiceName: "Name of the practice or salon",
+    practiceNameCarService: "Name of the car service",
     city: "City",
     email: "Email",
     detailsSubmit: "Send",
