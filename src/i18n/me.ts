@@ -71,17 +71,19 @@ export const me: Dict = {
 
   form: {
     title: "Pogledajte program za 15 minuta",
-    audience: "Za vlasnike ordinacija i salona. Ovdje se ne zakazuje pregled.",
+    audience: "Za vlasnike ordinacija, salona i autoservisa. Ovdje se ne zakazuje pregled.",
     contactName: "Vaše ime",
     phone: "Telefon",
     practiceType: "Djelatnost",
     choose: "Izaberite",
     // Values are the API's: 1 dentist, 2 physiotherapist, 3 beauty salon, 4 cardiologist, 99 other.
+    // 5, a car service, is only this page's: LeadForm sends it as 99 with its label.
     practiceTypes: [
       { value: 1, label: "Stomatološka ordinacija" },
       { value: 2, label: "Fizioterapeutska ordinacija" },
       { value: 3, label: "Salon ljepote" },
       { value: 4, label: "Kardiološka ordinacija" },
+      { value: 5, label: "Autoservis" },
       { value: 99, label: "Druga djelatnost" },
     ],
     // The last choice, for a visitor who is looking for a doctor. Nothing is sent.
@@ -108,6 +110,7 @@ export const me: Dict = {
     detailsTitle: "Da se pripremimo za razgovor",
     optional: "(nije obavezno)",
     practiceName: "Naziv ordinacije ili salona",
+    practiceNameCarService: "Naziv autoservisa",
     city: "Grad",
     email: "Email",
     detailsSubmit: "Pošalji",

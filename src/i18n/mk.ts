@@ -71,17 +71,19 @@ export const mk = {
 
   form: {
     title: "Видете ја програмата за 15 минути",
-    audience: "За сопственици на ординации и салони. Тука не се закажува преглед.",
+    audience: "За сопственици на ординации, салони и автосервиси. Тука не се закажува преглед.",
     contactName: "Ваше име",
     phone: "Телефон",
     practiceType: "Дејност",
     choose: "Изберете",
     // Values are the API's: 1 dentist, 2 physiotherapist, 3 beauty salon, 4 cardiologist, 99 other.
+    // 5, a car service, is only this page's: LeadForm sends it as 99 with its label.
     practiceTypes: [
       { value: 1, label: "Стоматолошка ординација" },
       { value: 2, label: "Физиотерапевтска ординација" },
       { value: 3, label: "Салон за убавина" },
       { value: 4, label: "Кардиолошка ординација" },
+      { value: 5, label: "Автосервис" },
       { value: 99, label: "Друга дејност" },
     ],
     // The last choice, for a visitor who is looking for a doctor. Nothing is sent.
@@ -108,6 +110,7 @@ export const mk = {
     detailsTitle: "За да се подготвиме за разговорот",
     optional: "(не мора)",
     practiceName: "Име на ординацијата или салонот",
+    practiceNameCarService: "Име на автосервисот",
     city: "Град",
     email: "Е пошта",
     detailsSubmit: "Испрати",
