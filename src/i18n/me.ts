@@ -6,6 +6,7 @@ import bojanPhoto from "../assets/testimonials/bojan-fizio-dinamik.jpg";
 import danchePhoto from "../assets/testimonials/danche-velvettouch.jpg";
 import draganPhoto from "../assets/testimonials/dragan-vesna-dent.jpg";
 import ivanumLogo from "../assets/testimonials/ivanum-logo.jpg";
+import lidijaArsovskaLogo from "../assets/testimonials/lidija-arsovska-logo.png";
 import megatronautoLogo from "../assets/testimonials/megatronauto-logo.jpg";
 import naturalijaLogo from "../assets/testimonials/naturalija-logo.jpg";
 import terzievskiLogo from "../assets/testimonials/terzievski-logo.png";
@@ -445,6 +446,12 @@ export const me: Dict = {
         role: "Stomatološka ordinacija Badent",
         photo: blazhenkaPhoto,
         focus: "50% 60%",
+      },
+      {
+        text: "Kad pacijent pita koliko mu je terapija ostalo, odgovor vidim na samom terminu. Piše koja je po redu, pa ne moram da brojim unazad.",
+        name: "Sandra",
+        role: "Ordinacija za fizikalnu terapiju Dr Lidija Arsovska",
+        logo: lidijaArsovskaLogo,
       },
       {
         text: "Konačno imamo pregled cijele sedmice bez telefonskih poziva i sveske. Pacijenti dolaze na vrijeme zahvaljujući podsjetnicima.",

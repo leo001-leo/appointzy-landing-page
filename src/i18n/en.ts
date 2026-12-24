@@ -6,6 +6,7 @@ import bojanPhoto from "../assets/testimonials/bojan-fizio-dinamik.jpg";
 import danchePhoto from "../assets/testimonials/danche-velvettouch.jpg";
 import draganPhoto from "../assets/testimonials/dragan-vesna-dent.jpg";
 import ivanumLogo from "../assets/testimonials/ivanum-logo.jpg";
+import lidijaArsovskaLogo from "../assets/testimonials/lidija-arsovska-logo.png";
 import megatronautoLogo from "../assets/testimonials/megatronauto-logo.jpg";
 import naturalijaLogo from "../assets/testimonials/naturalija-logo.jpg";
 import terzievskiLogo from "../assets/testimonials/terzievski-logo.png";
@@ -445,6 +446,12 @@ export const en: Dict = {
         role: "Badent dental practice",
         photo: blazhenkaPhoto,
         focus: "50% 60%",
+      },
+      {
+        text: "When a patient asks how many sessions they have left, I see the answer on the appointment itself. It says which session it is, so I don't have to count back.",
+        name: "Sandra",
+        role: "Dr. Lidija Arsovska physical therapy practice",
+        logo: lidijaArsovskaLogo,
       },
       {
         text: "Finally we can see the whole week without phone calls or a notebook. Patients arrive on time thanks to the reminders.",

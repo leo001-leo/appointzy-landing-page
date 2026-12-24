@@ -6,6 +6,7 @@ import bojanPhoto from "../assets/testimonials/bojan-fizio-dinamik.jpg";
 import danchePhoto from "../assets/testimonials/danche-velvettouch.jpg";
 import draganPhoto from "../assets/testimonials/dragan-vesna-dent.jpg";
 import ivanumLogo from "../assets/testimonials/ivanum-logo.jpg";
+import lidijaArsovskaLogo from "../assets/testimonials/lidija-arsovska-logo.png";
 import megatronautoLogo from "../assets/testimonials/megatronauto-logo.jpg";
 import naturalijaLogo from "../assets/testimonials/naturalija-logo.jpg";
 import terzievskiLogo from "../assets/testimonials/terzievski-logo.png";
@@ -445,6 +446,12 @@ export const mk = {
         role: "Стоматолошка ординација Бадент",
         photo: blazhenkaPhoto,
         focus: "50% 60%",
+      },
+      {
+        text: "Кога пациентот ќе праша уште колку терапии му останале, одговорот го гледам на самиот термин. Пишува која е по ред, па не мора да бројам наназад.",
+        name: "Сандра",
+        role: "Ординација за физикална терапија Д-р Лидија Арсовска",
+        logo: lidijaArsovskaLogo,
       },
       {
         text: "Конечно имаме преглед на целата недела без телефонски повици и тетратка. Пациентите доаѓаат навреме благодарение на потсетниците.",
