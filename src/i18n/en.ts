@@ -229,6 +229,23 @@ export const en: Dict = {
       text: "The app looks like yours. Working hours, services and staff are set up the way you work.",
       logo: "YOUR LOGO",
     },
+    // Car services: only on the ordinary page, not on the versions for ads.
+    car: {
+      introBefore: " Car services get ",
+      introLink: "their\u00a0own\u00a0calendar",
+      introAfter: ".",
+      eyebrow: "For car services",
+      title: "“When can I bring it in?”",
+      text: "A green day has room, a red one doesn't. Mechanical and electrical work are shown separately, so you answer while the customer is still on the phone.",
+      points: [
+        { title: "“Is it ready?”", text: "When you finish, you send the customer an SMS. The message is already written." },
+        { title: "Parts", text: "Red sign: still waiting. Green:\u00a0they\u00a0are\u00a0in." },
+        { title: "History by plate", text: "What was done on the car, and when." },
+      ],
+      // Their own page is in Macedonian only, so the other languages leave it empty.
+      page: "",
+      alt: "Two days in Appointzy: Tuesday is full, Wednesday has room. Under each day are the cars with plate, work and parts.",
+    },
     invoices: {
       title: "Supplier invoices and VAT",
       text: "Enter supplier invoices with VAT and totals calculated automatically. Take a photo of the invoice with your phone and AI fills in the details.",

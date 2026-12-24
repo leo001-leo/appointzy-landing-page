@@ -16,7 +16,7 @@ import { StickyCTA } from "./components/StickyCTA";
 import { CarService } from "./components/CarService";
 import { DEFAULT_SECTIONS, type SectionId, type Version } from "./versions";
 
-const SECTIONS: Record<SectionId, () => ReactNode> = {
+const SECTIONS: Record<SectionId, (props: { version: Version | null }) => ReactNode> = {
   carService: CarService,
   proof: Proof,
   features: Features,
@@ -38,7 +38,7 @@ export default function App({ version = null }: { version?: Version | null }) {
         <Hero version={version} />
         {(version?.sections ?? DEFAULT_SECTIONS).map((id) => {
           const Section = SECTIONS[id];
-          return <Section key={id} />;
+          return <Section key={id} version={version} />;
         })}
         <FinalCTA practiceType={version?.practiceType} />
       </main>

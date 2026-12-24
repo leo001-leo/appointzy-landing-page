@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Reveal } from "./Reveal";
 import calendarScreenshot from "../../assets/calendarScreenshot.png";
+import carDays from "../../assets/ads/avto-denovi.webp";
 import { useT } from "../../i18n";
+import { versionPath } from "../ads";
+import type { Version } from "../versions";
 
 // Counts up when scrolled into view; jumps straight to the value when the
 // visitor prefers reduced motion.
@@ -40,8 +43,13 @@ function CountUp({ to, duration = 900 }: { to: number; duration?: number }) {
 const cardBase =
   "lift flex h-full flex-col rounded-2xl border border-border bg-background p-7";
 
-export function Features() {
+const introLink =
+  "font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary";
+
+export function Features({ version }: { version: Version | null }) {
   const t = useT().features;
+  // A version for an ad speaks to one line of work, so it leaves the cars out.
+  const car = version ? null : t.car;
   return (
     <section id="features" className="w-full bg-white px-4 py-20 md:py-28">
       <div className="mx-auto max-w-6xl">
@@ -57,12 +65,21 @@ export function Features() {
             {t.introLink && (
               <a
                 href="#dental-chart"
-                className="font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
+                className={introLink}
               >
                 {t.introLink}
               </a>
             )}
             {t.introAfter}
+            {car && (
+              <>
+                {car.introBefore}
+                <a href="#car-service" className={introLink}>
+                  {car.introLink}
+                </a>
+                {car.introAfter}
+              </>
+            )}
           </p>
         </Reveal>
 
@@ -306,6 +323,56 @@ export function Features() {
               </div>
             </div>
           </Reveal>
+
+          {/* Car services */}
+          {car && (
+            <Reveal className="md:col-span-3">
+              <div
+                id="car-service"
+                className="lift grid scroll-mt-26 gap-x-12 gap-y-6 rounded-2xl border border-border bg-background p-7 md:scroll-mt-28 md:grid-cols-2 md:grid-rows-[auto_1fr] md:p-10"
+              >
+                <div>
+                  <p className="text-sm font-medium text-primary">{car.eyebrow}</p>
+                  <h3 className="mt-2 font-[Manrope] text-2xl font-extrabold leading-tight tracking-[-0.02em] md:text-3xl">
+                    {car.title}
+                  </h3>
+                  <p className="mt-3 leading-relaxed text-muted-foreground">{car.text}</p>
+                </div>
+                {/* Under the question on a phone, beside all of it from a tablet up. */}
+                <div className="-mx-3 self-center overflow-hidden rounded-xl border border-border bg-white shadow-sm md:col-start-2 md:row-span-2 md:row-start-1 md:mx-0">
+                  <img
+                    src={carDays}
+                    alt={car.alt}
+                    width={1100}
+                    height={976}
+                    loading="lazy"
+                    className="h-auto w-full"
+                  />
+                </div>
+                <div>
+                  <dl className="space-y-4">
+                    {car.points.map((point) => (
+                      <div key={point.title} className="border-l-2 border-primary/40 pl-4">
+                        <dt className="font-medium">{point.title}</dt>
+                        <dd className="mt-0.5 leading-relaxed text-muted-foreground">{point.text}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  {car.page && (
+                    <a
+                      href={versionPath("avtoservisi")}
+                      className="group mt-5 inline-flex min-h-11 items-center gap-2 font-medium text-primary"
+                    >
+                      <span className="underline decoration-primary/30 underline-offset-4 transition-colors group-hover:decoration-primary">
+                        {car.page}
+                      </span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </Reveal>
+          )}
 
           {/* Supplier invoices — deliberately the quietest block: the page is
               about scheduling, this is a secondary capability. */}

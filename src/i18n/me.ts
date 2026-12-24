@@ -229,6 +229,23 @@ export const me: Dict = {
       text: "Aplikacija izgleda kao vaša. Radno vrijeme, usluge i zaposleni podešeni su kao kod vas.",
       logo: "VAŠ LOGO",
     },
+    // Car services: only on the ordinary page, not on the versions for ads.
+    car: {
+      introBefore: " Autoservisi imaju ",
+      introLink: "svoj\u00a0kalendar",
+      introAfter: ".",
+      eyebrow: "Za autoservise",
+      title: "„Kad da ga dovezem?“",
+      text: "Zelen dan ima mjesta, crven nema. Posebno za mehaniku i za elektriku, pa odgovarate dok je klijent još na telefonu.",
+      points: [
+        { title: "„Je li gotov?“", text: "Kad završite, šaljete mu SMS. Poruka je već napisana." },
+        { title: "Djelovi", text: "Crvena oznaka: čekaju se. Zelena:\u00a0stigli\u00a0su." },
+        { title: "Istorija po tablici", text: "Šta je rađeno na autu i kad." },
+      ],
+      // Their own page is in Macedonian only, so the other languages leave it empty.
+      page: "",
+      alt: "Dva dana u Appointzy-ju: u utorak nema mjesta, u srijedu ima. Ispod su vozila sa tablicom, poslom i djelovima.",
+    },
     invoices: {
       title: "Ulazne fakture i PDV",
       text: "Fakture dobavljača unosite uz automatski obračun PDV-a i ukupnih iznosa. Fotografišite fakturu telefonom i AI popunjava podatke.",
