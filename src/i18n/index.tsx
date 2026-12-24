@@ -32,9 +32,15 @@ export function langFromPath(pathname: string): Lang {
 }
 
 const LangContext = createContext<Lang>("mk");
+// A version of the page for an ad (app/versions.ts) brings its own texts.
+const DictContext = createContext<Dict | null>(null);
 
-export function LangProvider({ lang, children }: { lang: Lang; children: ReactNode }) {
-  return <LangContext.Provider value={lang}>{children}</LangContext.Provider>;
+export function LangProvider({ lang, dict = null, children }: { lang: Lang; dict?: Dict | null; children: ReactNode }) {
+  return (
+    <LangContext.Provider value={lang}>
+      <DictContext.Provider value={dict}>{children}</DictContext.Provider>
+    </LangContext.Provider>
+  );
 }
 
 export function useLang(): Lang {
@@ -42,5 +48,6 @@ export function useLang(): Lang {
 }
 
 export function useT(): Dict {
-  return dictionaries[useContext(LangContext)];
+  const lang = useContext(LangContext);
+  return useContext(DictContext) ?? dictionaries[lang];
 }

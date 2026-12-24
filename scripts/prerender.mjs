@@ -1,6 +1,6 @@
 // Bakes the rendered React output into one HTML page per page: one per
-// language (dist/index.html for Macedonian, dist/en/index.html for English)
-// and the blog's (dist/blog/index.html and one per article), so crawlers and
+// language (dist/index.html for Macedonian, dist/en/index.html for English),
+// one per version for the visitors of an ad (dist/avtoservisi/index.html), and the blog's (dist/blog/index.html and one per article), so crawlers and
 // social scrapers receive real content instead of an empty root. Then adds the
 // blog to sitemap.xml and writes its RSS feed.
 // Run after both the client build and the SSR build (see package.json).
@@ -69,8 +69,12 @@ const template = readFileSync(INDEX, "utf8");
 const ROOT = '<div id="root"></div>';
 const HEAD = /<!--app-head-->[\s\S]*?<!--\/app-head-->/;
 const LANG_ATTR = /<html lang="[^"]*">/;
+const FIRST = "<!--app-first-->";
+const ROBOTS = /<meta name="robots" content="[^"]*" \/>/;
 if (!template.includes(ROOT)) fail("could not find the root placeholder in dist/index.html");
 if (!HEAD.test(template)) fail("could not find the <!--app-head--> block in dist/index.html");
+if (!template.includes(FIRST)) fail("could not find <!--app-first--> in dist/index.html");
+if (!ROBOTS.test(template)) fail("could not find the robots tag in dist/index.html");
 if (!LANG_ATTR.test(template)) fail('could not find <html lang="..."> in dist/index.html');
 
 const known = new Set(pages.map((p) => p.path));
@@ -81,6 +85,8 @@ for (const page of pages) {
   // Replacer functions, so a "$" in the content is never read as a pattern.
   const html = template
     .replace(LANG_ATTR, () => `<html lang="${page.htmlLang}">`)
+    .replace(FIRST, () => page.first?.() ?? "")
+    .replace(ROBOTS, (tag) => (page.hidden ? '<meta name="robots" content="noindex, follow" />' : tag))
     .replace(HEAD, () => page.head())
     .replace(ROOT, () => `<div id="root">${markup}</div>`);
 

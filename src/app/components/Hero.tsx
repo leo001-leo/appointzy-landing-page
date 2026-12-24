@@ -1,14 +1,20 @@
 import { FormLink, formAnchor, HERO_FORM } from "./FormLink";
 import { LeadForm } from "./LeadForm";
 import { PhoneDemo } from "./PhoneDemo";
+import { ScreenDemo } from "./ScreenDemo";
 import { useT } from "../../i18n";
+import type { Version } from "../versions";
 
-export function Hero() {
+export function Hero({ version }: { version: Version | null }) {
   const all = useT();
   const t = all.hero;
   const clients = t.clients;
-  // Драган from Vesna Dent, the first of the page's testimonials.
-  const quote = all.proof.quotes[0];
+  // Драган from Vesna Dent, the first of the page's testimonials, or the
+  // client of the ad's own line of work.
+  const quote = version?.quote ?? all.proof.quotes[0];
+  const logo = "logo" in quote ? quote.logo : undefined;
+  const showClients = version?.showClients ?? true;
+  const picture = ("photo" in quote ? quote.photo : undefined) ?? logo;
   return (
     <section id="hero" className="grain relative bg-ink text-ink-fg">
       {/* Ambient light: two slow-drifting colour fields + a fine grid. The light
@@ -22,7 +28,7 @@ export function Hero() {
       </div>
 
       {/* pt matches the height the fixed nav used to occupy in flow */}
-      <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-24 md:pb-24 md:pt-32">
+      <div className={`relative mx-auto max-w-6xl px-4 pt-24 md:pt-32 ${showClients ? "pb-16 md:pb-24" : "pb-28 md:pb-36"}`}>
         <div className="hero-grid">
           <div className="hero-copy">
             <div className="rise mb-5 flex flex-wrap gap-2" style={{ "--d": "60ms" } as React.CSSProperties}>
@@ -75,11 +81,11 @@ export function Hero() {
           </div>
 
           {/* The product, before anything is asked */}
-          <div className="hero-demo rise lg:pl-4" style={{ "--d": "300ms" } as React.CSSProperties}>
-            <PhoneDemo />
+          <div className={`hero-demo rise lg:pl-4${version ? " hero-demo-top" : ""}`} style={{ "--d": "300ms" } as React.CSSProperties}>
+            {version ? <ScreenDemo screens={version.screens} ring={version.ring} steps={version.steps} /> : <PhoneDemo />}
           </div>
 
-          {/* A dentist who uses it, in his own words */}
+          {/* Someone who uses it, in their own words */}
           <figure
             className="hero-proof rise max-w-xl rounded-2xl border border-white/10 bg-white/[0.05] p-5 backdrop-blur-sm"
             style={{ "--d": "380ms" } as React.CSSProperties}
@@ -90,14 +96,28 @@ export function Hero() {
               {all.proof.quoteClose}
             </blockquote>
             <figcaption className="mt-4 flex items-center gap-3">
-              {"photo" in quote && quote.photo && (
+              {picture && version?.wideLogo ? (
+                <span className="h-12 w-28 shrink-0 overflow-hidden rounded-lg ring-2 ring-flame/40">
+                  {/* Closer in: the logo has a wide empty margin of its own. */}
+                  <img src={picture} alt="" width={112} height={48} className="h-full w-full scale-[1.35] object-cover" />
+                </span>
+              ) : picture ? (
                 <img
-                  src={quote.photo}
+                  src={picture}
                   alt=""
                   width={44}
                   height={44}
-                  className="h-11 w-11 shrink-0 rounded-full object-cover ring-2 ring-flame/40"
+                  className={`h-11 w-11 shrink-0 rounded-full ring-2 ring-flame/40 ${
+                    logo ? "bg-white object-contain p-1.5" : "object-cover"
+                  }`}
                 />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent font-[Manrope] text-base font-extrabold text-white"
+                >
+                  {quote.name.charAt(0)}
+                </span>
               )}
               <span className="text-sm leading-snug">
                 <span className="block font-semibold text-ink-fg">{quote.name}</span>
@@ -107,11 +127,12 @@ export function Hero() {
           </figure>
 
           <div id={HERO_FORM} className={`hero-form rise max-w-xl ${formAnchor}`} style={{ "--d": "450ms" } as React.CSSProperties}>
-            <LeadForm />
+            <LeadForm practiceType={version?.practiceType} />
           </div>
         </div>
 
         {/* Real practices already using it */}
+        {showClients && (
         <div className="mt-20 md:mt-24">
           <p className="text-center text-sm text-white/40">{t.clientsLabel}</p>
           <div className="marquee-mask mt-5 overflow-hidden">
@@ -128,6 +149,7 @@ export function Hero() {
             </div>
           </div>
         </div>
+        )}
       </div>
 
       {/* Fade into the light body */}
