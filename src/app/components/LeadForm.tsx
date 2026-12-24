@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type ChangeEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ChangeEvent, type ReactNode } from "react";
 import { LANGS, useLang, useT, type Lang } from "../../i18n";
 import { leadOrigin } from "../attribution";
 
@@ -78,6 +78,15 @@ function trackFormStart() {
   window.fbq?.("trackCustom", "FormStart");
 }
 
+// Once per page view, when a form is on the screen: tells "nobody gets to the
+// form" apart from "people see it and leave".
+let formSeenSent = false;
+function trackFormSeen() {
+  if (formSeenSent) return;
+  formSeenSent = true;
+  window.fbq?.("trackCustom", "FormSeen");
+}
+
 // Someone who says they are a patient: not a lead, but worth knowing about, so
 // ads can leave these people out. The name says nothing about anyone's health.
 let notOwnerSent = false;
@@ -127,7 +136,7 @@ const inputClass = `${fieldBase} text-ink-fg`;
 
 // Native dropdowns follow the page's colour scheme, so dark keeps the open
 // list readable; options are styled too for browsers that ignore it.
-const selectClass = `${fieldBase} cursor-pointer appearance-none pr-10 [color-scheme:dark]`;
+const selectClass = `${fieldBase} cursor-pointer appearance-none text-ellipsis pr-10 [color-scheme:dark]`;
 const optionClass = "bg-ink-soft text-ink-fg";
 
 const buttonClass =
@@ -150,8 +159,12 @@ const check = (
  * cannot be reached, the sheet did. Typed values are never cleared on
  * failure; one uid per form and a sent flag for the sheet mean a retry never
  * makes a second request or a second row.
+ *
+ * On a version of the page for an ad to one line of work (versions.ts) the
+ * type is already chosen, `practiceType`. The list then stays closed and its
+ * last choice, the patient, unseen, so it is also a link above the fields.
  */
-export function LeadForm({ showPrice = true }: { showPrice?: boolean }) {
+export function LeadForm({ showPrice = true, practiceType }: { showPrice?: boolean; practiceType?: number }) {
   const t = useT().form;
   const lang = useLang();
   const id = useId();
@@ -166,7 +179,7 @@ export function LeadForm({ showPrice = true }: { showPrice?: boolean }) {
   const [values, setValues] = useState<Values>({
     contactName: "",
     phone: "",
-    practiceType: "",
+    practiceType: practiceType ? String(practiceType) : "",
     practiceTypeOther: "",
     practiceName: "",
     city: "",
@@ -176,6 +189,21 @@ export function LeadForm({ showPrice = true }: { showPrice?: boolean }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<{ message: string; field?: Field } | null>(null);
 
+  useEffect(() => {
+    const el = formRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        trackFormSeen();
+      },
+      { threshold: 0.5 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   const set = (field: Field) => (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
     setValues((v) => ({ ...v, [field]: e.target.value }));
 
@@ -183,10 +211,10 @@ export function LeadForm({ showPrice = true }: { showPrice?: boolean }) {
   const isCarService = Number(values.practiceType) === CAR_SERVICE;
   const isPatient = values.practiceType === PATIENT;
 
-  function chooseType(e: ChangeEvent<HTMLSelectElement>) {
-    set("practiceType")(e);
+  function chooseType(type: string) {
+    setValues((v) => ({ ...v, practiceType: type }));
     setError(null);
-    if (e.target.value === PATIENT) trackNotOwner();
+    if (type === PATIENT) trackNotOwner();
   }
 
   // What is sent: trimmed, a car service as the "other" type the API knows.
@@ -486,6 +514,15 @@ export function LeadForm({ showPrice = true }: { showPrice?: boolean }) {
       </p>
       <p id={`${id}-audience`} className="mb-4 mt-1 text-sm leading-snug text-ink-muted">
         {t.audience}
+        {practiceType && !isPatient && (
+          <button
+            type="button"
+            onClick={() => chooseType(PATIENT)}
+            className="mt-1 block cursor-pointer py-1 text-left underline decoration-white/25 underline-offset-4 transition-colors hover:text-ink-fg focus:outline-none focus-visible:text-ink-fg focus-visible:decoration-flame"
+          >
+            {t.patient}
+          </button>
+        )}
       </p>
 
       <div className="grid grid-cols-1 items-end gap-x-3 gap-y-3.5 @md:grid-cols-2">
@@ -497,7 +534,7 @@ export function LeadForm({ showPrice = true }: { showPrice?: boolean }) {
               id={fid("practiceType")}
               name="practiceType"
               value={values.practiceType}
-              onChange={chooseType}
+              onChange={(e) => chooseType(e.target.value)}
               aria-invalid={invalid("practiceType")}
               aria-describedby={invalid("practiceType") ? `${id}-error` : undefined}
               className={`${selectClass} ${values.practiceType ? "text-ink-fg" : "text-white/40"}`}

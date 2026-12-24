@@ -8,9 +8,10 @@ import { BLOG_PATH, ui as blogUi } from "../../blog/ui";
 /**
  * On the landing page the bar starts transparent over the dark hero. The blog
  * has no dark hero, so there it is light from the start, and it has no
- * language switch, since the articles are in Macedonian only.
+ * language switch, since the articles are in Macedonian only. The logo leads
+ * to `home`, the version of the page an ad's visitor is on, else to the page.
  */
-export function Navigation({ onBlog = false }: { onBlog?: boolean }) {
+export function Navigation({ onBlog = false, home }: { onBlog?: boolean; home?: string }) {
   const t = useT();
   const lang = useLang();
   // Starts transparent over the dark hero, turns into a light bar on scroll.
@@ -34,7 +35,7 @@ export function Navigation({ onBlog = false }: { onBlog?: boolean }) {
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
-        <a href={LANGS[lang].path} className="flex shrink-0 items-center">
+        <a href={home ?? LANGS[lang].path} className="flex shrink-0 items-center">
           <img
             src={logoImage}
             alt="Appointzy"

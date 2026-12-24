@@ -1,4 +1,5 @@
 import { dictionaries, LANGS, SITE, type Lang } from "./index";
+import type { Version } from "../app/versions";
 
 const escape = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -76,5 +77,22 @@ export function head(lang: Lang): string {
     `<meta name="twitter:image" content="${SITE}/og.png" />`,
     // "<" is escaped so no text can close the script tag early.
     `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>`,
+  ].join("\n    ");
+}
+
+/** The head of a version of the page for an ad: only what a shared link shows. */
+export function versionHead(version: Version): string {
+  return [
+    `<title>${escape(version.title)}</title>`,
+    `<meta name="description" content="${escape(version.description)}" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:site_name" content="Appointzy" />`,
+    `<meta property="og:url" content="${SITE}${version.path}" />`,
+    `<meta property="og:title" content="${escape(version.title)}" />`,
+    `<meta property="og:description" content="${escape(version.description)}" />`,
+    `<meta property="og:image" content="${SITE}/og.png" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:locale" content="${dictionaries.mk.meta.ogLocale}" />`,
   ].join("\n    ");
 }

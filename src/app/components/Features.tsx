@@ -54,12 +54,14 @@ export function Features() {
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             {t.introBefore}
-            <a
-              href="#dental-chart"
-              className="font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
-            >
-              {t.introLink}
-            </a>
+            {t.introLink && (
+              <a
+                href="#dental-chart"
+                className="font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
+              >
+                {t.introLink}
+              </a>
+            )}
             {t.introAfter}
           </p>
         </Reveal>

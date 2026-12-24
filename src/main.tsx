@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./app/App.tsx";
+import { versionFromPath } from "./app/ads";
 import { rememberAttribution } from "./app/attribution";
+import { VERSIONS } from "./app/versions";
 import { LangProvider, langFromPath } from "./i18n";
 import "./styles/index.css";
 
@@ -34,10 +36,13 @@ if (/^\/blog(\/|$)/.test(path)) {
   });
 } else {
   // "/" is Macedonian, "/en/" is English. Each page is prerendered in its own
-  // language, so the client must pick the same one to hydrate cleanly.
+  // language, so the client must pick the same one to hydrate cleanly. So is
+  // the page's version for the visitors of an ad, like "/avtoservisi/".
+  const id = versionFromPath(path);
+  const version = id && VERSIONS[id];
   mount(
-    <LangProvider lang={langFromPath(path)}>
-      <App />
+    <LangProvider lang={langFromPath(path)} dict={version?.dict}>
+      <App version={version} />
     </LangProvider>
   );
 }

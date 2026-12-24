@@ -373,6 +373,8 @@
   }
 
   .hero-demo { align-self: center; }
+  /* A version for an ad: its picture is the ad's, so it is on the first screen. */
+  .hero-demo-top { align-self: start; padding-top: 1.5rem; }
 }
 
 /* Hero phone: one 10s loop in three scenes (PhoneDemo). The booking screen

@@ -3,7 +3,7 @@ import { LeadForm } from "./LeadForm";
 import { Reveal } from "./Reveal";
 import { useT } from "../../i18n";
 
-export function FinalCTA() {
+export function FinalCTA({ practiceType }: { practiceType?: number }) {
   const t = useT().cta;
   return (
     <section
@@ -49,7 +49,7 @@ export function FinalCTA() {
           <Reveal variant="right" delay={100}>
             <div id={CTA_FORM} className={`${formAnchor} rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md md:p-8`}>
               {/* Price is already in the checklist beside this form */}
-              <LeadForm showPrice={false} />
+              <LeadForm showPrice={false} practiceType={practiceType} />
             </div>
           </Reveal>
         </div>

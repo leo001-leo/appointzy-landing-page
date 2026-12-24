@@ -10,11 +10,19 @@
       <script>
         document.documentElement.classList.add("js");
       </script>
+      <!-- The page at "/" gets a script here at build time that sends the
+           visitors of a Meta ad to their version of it (src/app/ads.ts).
+           Until that one opens, nothing of this page may show. -->
+      <style>
+        .leaving { background: #100e0d; }
+        .leaving body { display: none; }
+      </style>
+      <!--app-first-->
       <!-- Meta Pixel (dataset "Appointzy landing page"), on the live site only, so
            the dev server and local previews never count visits. The Lead
            event is sent by LeadForm once a request has been saved. -->
       <script>
-        if (location.hostname === "info.appointzy.app") {
+        if (location.hostname === "info.appointzy.app" && !window.appointzyLeaving) {
           !function(f,b,e,v,n,t,s)
           {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
           n.callMethod.apply(n,arguments):n.queue.push(arguments)};
